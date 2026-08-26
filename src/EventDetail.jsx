@@ -1,62 +1,117 @@
 import { useParams, Link } from "react-router-dom";
 import events from "./events.js";
 
+import {
+    FaCalendarAlt,
+    FaClock,
+    FaMapMarkerAlt,
+    FaArrowLeft,
+    FaUserPlus,
+} from "react-icons/fa";
+
 function EventDetail() {
     const { id } = useParams();
 
-    const event = events.find((event) => event.id === Number(id));
+    const event = events.find(
+        (event) => event.id === Number(id)
+    );
 
     if (!event) {
         return (
-        <div className="container py-5">
-            <div className="alert alert-danger">
-            Event not found.
-            </div>
+        <div className="container py-5 text-center">
+            <div className="not-found-box">
+            <h2>Event Not Found</h2>
+
+            <p>
+                Sorry, the event you are looking for does not exist.
+            </p>
 
             <Link to="/events" className="btn btn-primary">
-            Back to Events
+                <FaArrowLeft className="me-2" />
+                Back to Events
             </Link>
+            </div>
         </div>
         );
     }
 
     return (
-        <div className="container py-5">
-        <div className="card shadow-sm">
-            <div className="card-body p-4">
-            <h1>{event.title}</h1>
+        <div className="page-section">
+        <div className="container">
+            <div className="event-detail-card">
+            <div className="event-detail-header">
+                <span className="event-category">
+                {event.category}
+                </span>
 
-            <hr />
+                <h1>{event.title}</h1>
 
-            <p>
-                <strong>Date:</strong> {event.date}
-            </p>
+                <p>
+                Everything you need to know about this upcoming event.
+                </p>
+            </div>
 
-            <p>
-                <strong>Time:</strong> {event.time}
-            </p>
+            <div className="event-detail-content">
+                <div className="row g-4">
+                <div className="col-md-4">
+                    <div className="detail-info-box">
+                    <FaCalendarAlt />
 
-            <p>
-                <strong>Location:</strong> {event.location}
-            </p>
+                    <div>
+                        <small>Date</small>
+                        <strong>{event.date}</strong>
+                    </div>
+                    </div>
+                </div>
 
-            <p>
-                <strong>Description:</strong>
-            </p>
+                <div className="col-md-4">
+                    <div className="detail-info-box">
+                    <FaClock />
 
-            <p>{event.description}</p>
+                    <div>
+                        <small>Time</small>
+                        <strong>{event.time}</strong>
+                    </div>
+                    </div>
+                </div>
 
-            <Link
-                to="/register"
-                state={{ event: event.title }}
-                className="btn btn-primary me-2"
-            >
-                Register
-            </Link>
+                <div className="col-md-4">
+                    <div className="detail-info-box">
+                    <FaMapMarkerAlt />
 
-            <Link to="/events" className="btn btn-secondary">
-                Back
-            </Link>
+                    <div>
+                        <small>Location</small>
+                        <strong>{event.location}</strong>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <div className="event-about mt-5">
+                <h4>About This Event</h4>
+
+                <p>{event.description}</p>
+                </div>
+
+                <div className="d-flex flex-wrap gap-3 mt-4">
+                <Link
+                    to="/register"
+                    state={{ event: event.title }}
+                    className="btn professional-btn"
+                >
+                    <FaUserPlus className="me-2" />
+                    Register for Event
+                </Link>
+
+                <Link
+                    to="/events"
+                    className="btn professional-outline-btn"
+                >
+                    <FaArrowLeft className="me-2" />
+                    Back to Events
+                </Link>
+                </div>
+            </div>
             </div>
         </div>
         </div>
